@@ -6,7 +6,7 @@ An interactive illustration of how to change the variables of a double sum and r
 
 ## Mathematical idea
 
-Consider a general function $f(n,m)$ of two non-negative integer variables. We wish to rewrite the double sum
+Consider a function $f(n,m)$. We start with the double sum
 
 ```math
 S=\sum_{n=0}^{\infty}\sum_{m=0}^{\infty} f(n,m).
@@ -39,9 +39,9 @@ Choose $\ell$ as the outer summation index and $m$ as the inner summation index.
 \sum_{n=0}^{\infty}\sum_{m=0}^{\infty} f(n,m) = \sum_{\ell\in\mathbb{Z}}\sum_{m\geq 0,\;m+\ell\geq 0} f(m+\ell,m)
 ```
 
-This rearrangement is valid, for example, if the original sum is absolutely convergent or if all terms are non-negative (allowing an infinite total in the latter case).
+Assuming the sum can be rearranged, this simply groups the same terms in a different order.
 
-No extra independent summation index has been introduced: we have replaced $n$ by $\ell$.
+We still have two summation indices: $\ell$ and $m$ instead of $n$ and $m$.
 
 ### 3. Example: the inner sum
 
