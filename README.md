@@ -8,26 +8,26 @@ An interactive illustration of how to change the variables of a double sum and r
 
 Consider a general function $f(n,m)$ of two non-negative integer variables. We wish to rewrite the double sum
 
-$$
+```math
 S=\sum_{n=0}^{\infty}\sum_{m=0}^{\infty} f(n,m).
-$$
+```
 
 ### 1. Change the summation variables
 
 Introduce the integer $\ell=n-m$ while keeping $m$ unchanged. The transformation and its inverse are
 
-$$
+```math
 (n,m)\longmapsto(\ell,m),\qquad n=m+\ell.
-$$
+```
 
 The original and transformed summation domains are
 
-$$
+```math
 \begin{aligned}
 \text{Original:}\quad & n\geq 0,\qquad m\geq 0,\\
 \text{New:}\quad & m+\ell\geq 0,\qquad m\geq 0.
 \end{aligned}
-$$
+```
 
 Since $\ell$ is the difference of two non-negative integers, it can take any integer value.
 
@@ -35,15 +35,9 @@ Since $\ell$ is the difference of two non-negative integers, it can take any int
 
 Choose $\ell$ as the outer summation index and $m$ as the inner summation index. Then
 
-$$
-\boxed{
-\sum_{n=0}^{\infty}\sum_{m=0}^{\infty} f(n,m)
-=
-\sum_{\ell\in\mathbb{Z}}
-\sum_{\substack{m\geq 0\\m+\ell\geq 0}}
-f(m+\ell,m)
-}
-$$
+```math
+\sum_{n=0}^{\infty}\sum_{m=0}^{\infty} f(n,m) = \sum_{\ell\in\mathbb{Z}}\sum_{m\geq 0,\;m+\ell\geq 0} f(m+\ell,m)
+```
 
 This rearrangement is valid, for example, if the original sum is absolutely convergent or if all terms are non-negative (allowing an infinite total in the latter case).
 
@@ -53,23 +47,21 @@ No extra independent summation index has been introduced: we have replaced $n$ b
 
 Define
 
-$$
-F_{\ell}=
-\sum_{\substack{m\geq 0\\m+\ell\geq 0}}
-f(m+\ell,m).
-$$
+```math
+F_{\ell}=\sum_{m\geq 0,\;m+\ell\geq 0} f(m+\ell,m).
+```
 
 The original double sum can now be written as $S=\sum_{\ell\in\mathbb{Z}}F_\ell$.
 
 For example, the first few terms for three different values of the outer index are
 
-$$
+```math
 \begin{aligned}
 F_{-2}&=f(0,2)+f(1,3)+f(2,4)+\cdots,\\
 F_0&=f(0,0)+f(1,1)+f(2,2)+\cdots,\\
 F_2&=f(2,0)+f(3,1)+f(4,2)+\cdots.
 \end{aligned}
-$$
+```
 
 Geometrically, a diagonal of constant $\ell$ in the original coordinates becomes a vertical column in the new coordinates. The outer sum selects a column, and the inner sum runs over all allowed points in that column.
 
@@ -79,7 +71,7 @@ This change of variables is useful when decomposing operators into Bohr-frequenc
 
 ## Explore
 
-- Change \(\ell\) with the slider, buttons, or by clicking a column.
+- Change $\ell$ with the slider, buttons, or by clicking a column.
 - Adjust the visible range of summation indices.
 - Compare the original and transformed summation domains.
 - Export the selected configuration as an SVG figure.
