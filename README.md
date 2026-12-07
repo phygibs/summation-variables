@@ -39,4 +39,6 @@ Download [index.html](index.html) and open it in a web browser. The visualizatio
 
 ## License
 
-See [LICENSE](LICENSE).
+This project is licensed under the [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) license.
+
+You may share and adapt the material, including for commercial purposes, provided appropriate credit is given, a link to the license is included, and any changes are indicated. See [LICENSE](LICENSE) for the full license text.
