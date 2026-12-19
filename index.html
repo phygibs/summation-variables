@@ -5,7 +5,7 @@
 </style></head><body><main><h1>Change of summation variables</h1><p>Replace <i>n</i> by <i>ℓ</i> = <i>n</i> − <i>m</i>, while keeping <i>m</i> unchanged. Select a value of <i>ℓ</i> to see which terms of the inner sum contribute.</p>
 <div class="controls"><label for="ell">Outer index <i>ℓ</i></label><button id="minus" aria-label="Decrease ell">−</button><input id="ell" type="range" min="-4" max="4" step="1" value="4"><button id="plus" aria-label="Increase ell">+</button><output id="value" for="ell"></output></div>
 <div class="controls"><label for="extent">Visible range</label><input id="extent" type="range" min="4" max="12" value="4" step="1"><output id="extentValue" for="extent"></output><button id="save">Save graph as SVG</button></div>
-<svg id="plot" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 405" role="img" aria-label="Original and transformed lattice of summation indices"></svg>
+<svg id="plot" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 495" role="img" aria-label="Original and transformed lattice of summation indices"></svg>
 <div class="legend"><span style="--dot:#075ddd">Selected terms</span><span style="--dot:#b0c9ee">Other allowed terms</span><span style="--dot:#c4c8ce">Forbidden terms</span></div>
 <div class="equation" id="allowed" aria-live="polite"></div><p class="caption" id="pairs"></p><p class="caption">The selected diagonal in the original coordinates becomes a vertical column in the new coordinates. Only a finite portion of each infinite summation domain is shown. Click a column or use the slider to change ℓ.</p>
 </main><script>
@@ -15,9 +15,27 @@ function line(x1,y1,x2,y2,stroke=ink,extra={}){return el('line',{x1,y1,x2,y2,str
 function text(x,y,t,size=18,anchor='middle',italic=false){return el('text',{x,y,'font-size':size,'text-anchor':anchor,'font-family':'Georgia, Times New Roman, serif',fill:ink,...(italic?{'font-style':'italic'}:{})},t);}
 function arrow(x1,y1,x2,y2){line(x1,y1,x2,y2);let a=Math.atan2(y2-y1,x2-x1);for(const d of [-.45,.45])line(x2,y2,x2-8*Math.cos(a+d),y2-8*Math.sin(a+d));}
 function point(x,y,c,r=4){return el('circle',{cx:x,cy:y,r,fill:c});}const fmt=x=>String(x).replace('-','−');
-function draw(){const N=+$('extent').value; $('ell').min=-N;$('ell').max=N;const L=+$('ell').value; $('value').textContent=fmt(L);$('extentValue').textContent=N; $('minus').disabled=L<=-N;$('plus').disabled=L>=N;svg.replaceChildren();el('rect',{width:860,height:405,fill:'white'});
-const y0=315, h=235, xl=57,xr=626,s=h/N;const yl=m=>y0-m*s, xleft=n=>xl+n*s, xright=l=>xr+l*s;
+function draw(){const N=+$('extent').value; $('ell').min=-N;$('ell').max=N;const L=+$('ell').value; $('value').textContent=fmt(L);$('extentValue').textContent=N; $('minus').disabled=L<=-N;$('plus').disabled=L>=N;svg.replaceChildren();el('rect',{width:900,height:495,fill:'white'});
+const y0=405, h=235, xl=57,xr=626,s=h/N;const yl=m=>y0-m*s, xleft=n=>xl+n*s, xright=l=>xr+l*s;
 text(xl+h/2,31,'Original variables',23);text(xr,31,'New variables',23);
+// Summation formulas are native SVG so they remain in exported figures.
+// Stack the limits above and below each summation sign.
+const mathText=(x,y,t,size,anchor='middle',italic=false)=>{
+  const e=text(x,y,t,size,anchor,italic);
+  e.setAttribute('font-family','Cambria Math, STIX Two Math, Latin Modern Math, Georgia, Times New Roman, serif');
+  return e;
+};
+const sumSign=(x,top,bottom)=>{
+  mathText(x,80,'∑',33);
+  if(top)mathText(x,51,top,15);
+  bottom.forEach((v,i)=>mathText(x,103+i*14,v,13));
+};
+sumSign(134,'∞',['n,m = 0']);
+mathText(155,80,'f(n,m)',23,'start',true);
+mathText(351,80,'=',23);
+sumSign(532,'',['ℓ ∈ ℤ']);
+sumSign(598,'',['m ≥ 0','m + ℓ ≥ 0']);
+mathText(630,80,'f(m+ℓ,m)',23,'start',true);
 el('rect',{x:xl,y:yl(N),width:h,height:h,fill:blue,opacity:.035});el('polygon',{points:`${xright(-N)},${yl(N)} ${xright(N)},${yl(N)} ${xright(N)},${y0} ${xr},${y0}`,fill:blue,opacity:.035});
 // Highlight only the allowed part of each selected diagonal or column.
 let lo=Math.max(0,-L),hi=Math.min(N,N-L);if(hi>=lo)line(xleft(lo+L),yl(lo),xleft(hi+L),yl(hi),blue,{'stroke-width':10,opacity:.12,'stroke-linecap':'round'});
@@ -25,10 +43,10 @@ if(lo<=N)line(xright(L),yl(lo),xright(L),yl(N),blue,{'stroke-width':Math.min(17,
 arrow(xl-8,y0,xl+h+22,y0);arrow(xl,y0+8,xl,yl(N)-20);arrow(xright(-N)-12,y0,xright(N)+14,y0);arrow(xr,y0+8,xr,yl(N)-20);line(xright(-N),yl(N),xr,y0,blue,{'stroke-dasharray':'4 4',opacity:.8});
 let r=Math.min(5,s*.16);for(let n=0;n<=N;n++)for(let m=0;m<=N;m++)point(xleft(n),yl(m),n-m===L?blue:pale,n-m===L?r*1.22:r);for(let l=-N;l<=N;l++)for(let m=0;m<=N;m++)point(xright(l),yl(m),l+m<0?gray:l===L?blue:pale,l===L&&l+m>=0?r*1.22:r);
 let skip=N>8?2:1;for(let i=0;i<=N;i++)if(i%skip===0||i===N){text(xleft(i),y0+21,i,14);if(i){text(xl-12,yl(i)+5,i,14,'end');text(xr-10,yl(i)+5,i,14,'end');}}for(let l=-N;l<=N;l++)if(l%skip===0||l===L)text(xright(l),y0+21,fmt(l),14);
-text(xl,yl(N)-30,'m',23,'middle',true);text(xl+h+30,y0+6,'n',23,'start',true);text(xr,yl(N)-30,'m',23,'middle',true);text(857,y0+6,'ℓ',20,'end',true);
-arrow(329,190,374,190);text(351,174,'ℓ = n − m',15);
-text(xl+h/2,376,'n ≥ 0, m ≥ 0',19);text(xr,376,'m + ℓ ≥ 0, m ≥ 0',19);
-for(let l=-N;l<=N;l++){let hit=el('rect',{x:xright(l)-s/2,y:yl(N)-8,width:s,height:h+16,fill:'transparent',class:'selected'});hit.addEventListener('click',()=>{$('ell').value=l;draw()});}
+text(xl,yl(N)-30,'m',23,'middle',true);text(xl+h+30,y0+6,'n',23,'start',true);text(xr,yl(N)-30,'m',23,'middle',true);text(895,y0+6,'ℓ',20,'end',true);
+arrow(329,280,374,280);text(351,264,'ℓ = n − m',15);
+text(xl+h/2,466,'n ≥ 0, m ≥ 0',19);text(xr,466,'m + ℓ ≥ 0, m ≥ 0',19);
+for(let l=-N;l<=N;l++){let hit=el('rect',{x:xright(l)-s/2,y:yl(N)-8,width:s,height:h+16,fill:'none','pointer-events':'all',class:'selected'});hit.addEventListener('click',()=>{$('ell').value=l;draw()});}
 $('allowed').textContent=`ℓ = ${fmt(L)}:   m = ${lo}, ${lo+1}, ${lo+2}, …`;$('pairs').textContent=`(n, m) = (${lo+L}, ${lo}), (${lo+L+1}, ${lo+1}), (${lo+L+2}, ${lo+2}), …`;
 }
 $('ell').addEventListener('input',draw);$('extent').addEventListener('input',draw);$('minus').onclick=()=>{$('ell').stepDown();draw()};$('plus').onclick=()=>{$('ell').stepUp();draw()};$('save').onclick=()=>{let blob=new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml'});let url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download='summation_variables_ell_'+$('ell').value+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};draw();
